@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ponderada Ux</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+      .skills-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 32px;
+      }
+
+      .skill-tag {
+        font-size: 0.65rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--muted);
+        border: 1px solid #222;
+        padding: 10px 20px;
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 0.4s ease, transform 0.4s ease, color 0.2s, border-color 0.2s;
+      }
+
+      .skill-tag.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .skill-tag:hover {
+        color: var(--red-hot);
+        border-color: var(--red);
+      }
+
+      .btn-copy {
+        position: relative;
+        cursor: pointer;
+      }
+
+      .btn-copy .copy-feedback {
+        position: absolute;
+        top: -36px;
+        left: 50%;
+        transform: translateX(-50%) translateY(4px);
+        background: var(--red);
+        color: var(--white);
+        font-size: 0.6rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        padding: 6px 14px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s, transform 0.2s;
+        white-space: nowrap;
+      }
+
+      .btn-copy.copied .copy-feedback {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      .btn-copy.copied {
+        background: var(--red-hot);
+      }
+    </style>
+</head>
+<body>
+    <nav>
+      <span class="logo">&lt;/dev&gt;</span>
+      <ul>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+
+    <section id="hero">
+      <div class="hero-text">
+        <span class="hero-tag">Desenvolvedor de Software</span>
+        <h1>
+          João<br/>
+          <span class="outline">Glauco</span><br/>
+          <span class="red">Fernandes</span>
+        </h1>
+        <p class="hero-desc">
+          Engenharia de Software no Inteli.
+        </p>
+        <div class="hero-actions">
+          <a href="#projetos" class="btn-primary">Ver Projetos</a>
+          <a href="#contato" class="btn-ghost">Contato</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="assets/foto.jpeg" alt="João Glauco" />
+      </div>
+    </section>
+
+    <section id="sobre">
+      <span class="section-label">Sobre mim</span>
+      <div>
+        <p>
+          Cursando <strong>Engenharia de Software</strong> no primeiro ano. Desenvolvedor com passagem pelo <strong>Metrô de São Paulo</strong>,
+          atualmente atuando no módulo dois no Inteli pela <strong>BrPec</strong> e na <strong>ATVOS</strong>
+          através da Liga de AgroTech do Inteli.
+        </p>
+
+        <div class="skills-grid">
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">TypeScript</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Node.js</span>
+          <span class="skill-tag">Git</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projetos">
+      <span class="section-label">Projetos</span>
+      <div class="project-list">
+
+        <div class="project-item">
+          <span class="project-num">001</span>
+          <div>
+            <div class="project-title">Metrô SP</div>
+            <p class="project-desc">Jogo educativo desenvolvido para crianças dentro do ambiente do Metrô de São Paulo.</p>
+          </div>
+          <span class="project-tag">Game Dev</span>
+        </div>
+
+        <div class="project-item">
+          <span class="project-num">002</span>
+          <div>
+            <div class="project-title">BrPec</div>
+            <p class="project-desc">Aplicação web para automatizar e facilitar a movimentação de informações dentro dos retiros.</p>
+          </div>
+          <span class="project-tag">Web App</span>
+        </div>
+
+        <div class="project-item">
+          <span class="project-num">003</span>
+          <div>
+            <div class="project-title">ATVOS — AgroTech</div>
+            <p class="project-desc">Pipeline de ingestão e tratamento de dados pelo Inteli para o agronegócio.</p>
+          </div>
+          <span class="project-tag">Data Pipeline</span>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="contato">
+      <h2>Vamos <span>trabalhar</span> juntos?</h2>
+      <div class="contato-right" style="text-align: center;">
+        <p>Aberto a projetos, colaborações e oportunidades.</p>
+
+        <button
+          class="btn-primary btn-copy"
+          onclick="copyEmail(this)"
+          style="text-align:center; width:100%; border:none; cursor:pointer;"
+        >
+          <span class="copy-feedback">Copiado!</span>
+          <i class="fa-regular fa-envelope" style="margin-right: 10px; font-size: 1rem;"></i>
+          gmail
+        </button>
+
+        <a href="https://www.linkedin.com/in/jo%C3%A3o-glauco-fernandes-2292513a9/" class="btn-secondary" style="text-align: center;">
+          <i class="fa-brands fa-linkedin" style="margin-right: 10px; font-size: 1rem;"></i>
+          linkedin
+        </a>
+        <a href="https://github.com/joaofernandes-cmd" target="_blank" class="btn-primary" style="text-align:center; padding: 16px 40px; border-bottom: none; border: 1px solid #222;">
+          <i class="fa-brands fa-github" style="margin-right: 10px; font-size: 1rem;"></i>
+          github
+        </a>
+      </div>
+    </section>
+
+    <script>
+      const skillTags = document.querySelectorAll('.skill-tag');
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const tags = entry.target.querySelectorAll('.skill-tag');
+            tags.forEach((tag, i) => {
+              setTimeout(() => tag.classList.add('visible'), i * 100);
+            });
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.3 });
+
+      observer.observe(document.querySelector('.skills-grid'));
+
+      function copyEmail(btn) {
+        navigator.clipboard.writeText('joaoglauco123@gmail.com').then(() => {
+          btn.classList.add('copied');
+          setTimeout(() => btn.classList.remove('copied'), 2000);
+        });
+      }
+    </script>
+</body>
+</html>
